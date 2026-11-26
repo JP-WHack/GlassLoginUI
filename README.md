@@ -382,7 +382,6 @@ in the Software without restriction...
 ---
 
 <div align="center">
-
-*SwiftUI で創る、次世代の UI エクスペリエンス*
-
+  <sub><i>SwiftUI で創る、次世代の UI エクスペリエンス</i></sub><br>
+  <sub>© 2026 <a href="https://github.com/JP-WHack">JP-WHack</a></sub>
 </div>

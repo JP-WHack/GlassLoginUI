@@ -1,7 +1,3 @@
-//
-//  ContentView.swift
-//
-//
 
 import SwiftUI
 import AVFoundation
@@ -14,21 +10,17 @@ struct ContentView: View {
     
     var body: some View {
         ZStack {
-            // 背景は完全に黒
             Color.black.ignoresSafeArea()
             
-            // 1) カメラプレビュー（モザイク）をマスクで制限
             ZStack {
                 CameraPreview(session: cameraManager.session)
                     .blur(radius: 20)
                     .ignoresSafeArea()
             }
             .mask(
-                // すべてのUI要素にカメラ背景を適用するマスク
                 VStack(spacing: 30) {
                     Spacer()
                     
-                    // タイトルエリア（カメラ表示）
                     VStack(spacing: 8) {
                         Text("Hello World!")
                             .font(.system(size: 48, weight: .heavy))
@@ -45,7 +37,6 @@ struct ContentView: View {
                     }
                     .padding(.bottom, 60)
                     
-                    // ユーザー名フィールドエリア（カメラ表示）
                     HStack(spacing: 18) {
                         Image(systemName: "person.fill")
                             .font(.system(size: 22, weight: .bold))
@@ -59,7 +50,6 @@ struct ContentView: View {
                     .padding(.horizontal, 60)
                     .frame(height: 60)
                     
-                    // パスワードフィールドエリア（カメラ表示）
                     HStack(spacing: 18) {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 22, weight: .bold))
@@ -73,7 +63,6 @@ struct ContentView: View {
                     .padding(.horizontal, 60)
                     .frame(height: 60)
                     
-                    // ログインボタンエリア（カメラ表示）
                     HStack {
                         Text("LOGIN")
                             .font(.system(size: 22, weight: .heavy))
@@ -84,7 +73,6 @@ struct ContentView: View {
                     .padding(.horizontal, 40)
                     .padding(.top, 20)
                     
-                    // パスワードを忘れた場合エリア（カメラ表示）
                     Text("Would you like to log in using another method?")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.white)
@@ -93,7 +81,6 @@ struct ContentView: View {
                     
                     Spacer()
                     
-                    // ソーシャルボタンエリア（カメラ表示）
                     HStack(spacing: 30) {
                         Image(systemName: "play.rectangle.fill")
                             .font(.system(size: 36, weight: .bold))
@@ -116,11 +103,9 @@ struct ContentView: View {
                 }
             )
             
-            // 2) UI要素（テキストとボタン）
             VStack(spacing: 30) {
                 Spacer()
                 
-                // タイトル - 透明カメラ背景
                 VStack(spacing: 8) {
                     Text("Hello World!")
                         .font(.system(size: 48, weight: .heavy))
@@ -138,7 +123,6 @@ struct ContentView: View {
                 }
                 .padding(.bottom, 60)
                 
-                // ユーザー名フィールド
                 TransparentTextField(
                     placeholder: "Please enter your account name",
                     text: $username,
@@ -147,7 +131,6 @@ struct ContentView: View {
                 .frame(height: 60)
                 .padding(.horizontal, 40)
                 
-                // パスワードフィールド
                 TransparentSecureField(
                     placeholder: "Please enter your password",
                     text: $password,
@@ -156,9 +139,7 @@ struct ContentView: View {
                 .frame(height: 60)
                 .padding(.horizontal, 40)
                 
-                // ログインボタン
                 Button(action: {
-                    // ログイン処理
                 }) {
                     Text("LOGIN")
                         .font(.system(size: 22, weight: .heavy))
@@ -173,7 +154,6 @@ struct ContentView: View {
                 .padding(.horizontal, 40)
                 .padding(.top, 20)
                 
-                // パスワードを忘れた場合 - 透明カメラ背景
                 Button(action: {}) {
                     Text("Would you like to log in using another method?")
                         .font(.system(size: 14, weight: .bold))
@@ -184,30 +164,25 @@ struct ContentView: View {
                 
                 Spacer()
                 
-                // ソーシャルログインボタン
                 HStack(spacing: 30) {
-                    // YouTube
                     Button(action: {}) {
                         Image(systemName: "play.rectangle.fill")
                             .font(.system(size: 36, weight: .bold))
                             .foregroundColor(.clear)
                     }
                     
-                    // LINE
                     Button(action: {}) {
                         Image(systemName: "message.fill")
                             .font(.system(size: 36, weight: .bold))
                             .foregroundColor(.clear)
                     }
                     
-                    // X (Twitter)
                     Button(action: {}) {
                         Image(systemName: "xmark")
                             .font(.system(size: 36, weight: .heavy))
                             .foregroundColor(.clear)
                     }
                     
-                    // Google
                     Button(action: {}) {
                         Text("G")
                             .font(.system(size: 36, weight: .heavy))
@@ -223,7 +198,6 @@ struct ContentView: View {
     }
 }
 
-// 透明テキストフィールド
 struct TransparentTextField: View {
     let placeholder: String
     @Binding var text: String
@@ -257,7 +231,6 @@ struct TransparentTextField: View {
     }
 }
 
-// 透明パスワードフィールド
 struct TransparentSecureField: View {
     let placeholder: String
     @Binding var text: String
@@ -291,7 +264,6 @@ struct TransparentSecureField: View {
     }
 }
 
-// カメラマネージャー
 class CameraManager: NSObject, ObservableObject {
     @Published var session = AVCaptureSession()
     
@@ -333,7 +305,6 @@ class CameraManager: NSObject, ObservableObject {
     }
 }
 
-// カメラプレビュー
 struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
     
