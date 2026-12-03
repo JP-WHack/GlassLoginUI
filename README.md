@@ -1,6 +1,6 @@
 # GlassLoginUI
 
-> カメラ映像を背景に透かした、透明 UI のログイン画面。
+> ライブカメラ映像を背景に透かす、SwiftUI の透明ログイン UI。
 
 `Swift`&nbsp;&nbsp;`SwiftUI`&nbsp;&nbsp;`MIT`
 
